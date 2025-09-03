@@ -1,19 +1,19 @@
 ;; Decentralized Social Core - Profile Registry
-;; Amaç: Kullanıcıların zincir üzerinde profil oluşturup/güncelleyebilmesini sağlamak.
-;; Güvenlik: Erişim kontrolü, giriş doğrulama, uzunluk sınırları ve anlamlı hata kodları.
+;; Purpose: Enable users to create and update profiles on-chain.
+;; Security: Access control, input validation, length limits, and meaningful error codes.
 
-(define-constant ERR-NOT-AUTHORIZED (err u100))        ;; Yetkisiz işlem hatası
-(define-constant ERR-ALREADY-REGISTERED (err u101))     ;; Kullanıcı zaten kayıtlı
-(define-constant ERR-NOT-REGISTERED (err u102))         ;; Kullanıcı kayıtlı değil
-(define-constant ERR-INVALID-LENGTH (err u103))         ;; Alan uzunluğu limit dışı
+(define-constant ERR-NOT-AUTHORIZED (err u100))        ;; Unauthorized operation
+(define-constant ERR-ALREADY-REGISTERED (err u101))     ;; User already registered
+(define-constant ERR-NOT-REGISTERED (err u102))         ;; User not registered
+(define-constant ERR-INVALID-LENGTH (err u103))         ;; Field length out of bounds
 
 (define-constant MAX-NAME-LEN u64)
 (define-constant MAX-BIO-LEN u280)
 (define-constant MAX-URL-LEN u128)
 
-(define-data-var admin principal tx-sender)             ;; Sözleşme yöneticisi
+(define-data-var admin principal tx-sender)             ;; Contract administrator
 
-;; Kullanıcı profili için veri haritası
+;; Data map for user profiles
 (define-map profiles
   { user: principal }
   {
@@ -25,7 +25,7 @@
   }
 )
 
-;; Yardımcı: uzunluk kontrolü (none => geçerli)
+;; Helper: length validation (none => valid)
 (define-read-only (is-valid-length (maybe (optional (string-utf8 280))) (max uint))
   (match maybe
     none true
@@ -33,17 +33,17 @@
   )
 )
 
-;; Yönetici değiştirme (sadece mevcut admin)
+;; Change administrator (only current admin)
 (define-public (set-admin (new-admin principal))
   (if (is-eq tx-sender (var-get admin))
       (begin (var-set admin new-admin) (ok true))
       ERR-NOT-AUTHORIZED)
 )
 
-;; Kayıt ol: kullanıcı kendi profilini oluşturur
+;; Register: user creates their own profile
 (define-public (register (name (optional (string-utf8 64))) (bio (optional (string-utf8 280))) (avatar-url (optional (string-utf8 128))))
   (begin
-    ;; uzunluk doğrulama
+    ;; length validations
     (asserts! (is-valid-length name MAX-NAME-LEN) ERR-INVALID-LENGTH)
     (asserts! (is-valid-length bio MAX-BIO-LEN) ERR-INVALID-LENGTH)
     (asserts! (is-valid-length avatar-url MAX-URL-LEN) ERR-INVALID-LENGTH)
@@ -67,7 +67,7 @@
   )
 )
 
-;; Güncelleme: kullanıcı kendi profilini günceller (partial update)
+;; Update: user updates their own profile (partial update)
 (define-public (update (name (optional (string-utf8 64))) (bio (optional (string-utf8 280))) (avatar-url (optional (string-utf8 128))))
   (begin
     (asserts! (is-valid-length name MAX-NAME-LEN) ERR-INVALID-LENGTH)
@@ -93,7 +93,7 @@
   )
 )
 
-;; Okuyucular
+;; Read-only endpoints
 (define-read-only (get-profile (user principal))
   (map-get? profiles { user: user })
 )

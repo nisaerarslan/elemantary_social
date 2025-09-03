@@ -1,4 +1,4 @@
-// profil -> takip -> mesaj -> itibar akışını uçtan uca test eder.
+// Tests end-to-end flow: profile -> follow -> message -> reputation.
 import { Clarinet, Chain, Account, Tx, types } from "clarinet";
 
 Clarinet.test({

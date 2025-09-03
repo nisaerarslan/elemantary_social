@@ -1,27 +1,27 @@
-# Dağıtım Kılavuzu (TR)
+# Deployment Guide (EN)
 
-## Ön Koşullar
-- Node.js, Clarinet kurulu olmalıdır.
-- Kontrat isimleri `Clarinet.toml` içinde tanımlıdır.
+## Prerequisites
+- Node.js and Clarinet must be installed.
+- Contract names are defined in `Clarinet.toml`.
 
 ## Devnet
-1. `clarinet console` ile yerelde çalıştırın.
-2. Testleri çalıştırın: `clarinet test`.
+1. Run locally with `clarinet console`.
+2. Run tests: `clarinet test`.
 
 ## Testnet / Mainnet
-1. Değişmezlik kontrolü: Kontrat kodlarını dondurun ve gözden geçirin.
-2. Stacks CLI veya stacks.js ile yayın (publish) edin:
-   - Kontrat adı: `profile-registry`, `follow-system`, `messaging`, `reputation-system`.
-3. Gerekirse adminleri ayarlayın:
+1. Immutability check: freeze and review contract code.
+2. Publish using Stacks CLI or stacks.js:
+   - Contract names: `profile-registry`, `follow-system`, `messaging`, `reputation-system`.
+3. Set admins if needed:
    - `profile-registry.set-admin(principal)`
    - `messaging.set-admin(principal)`
-   - `reputation-system.set-admin(principal)` (admin-set yerine admin ayarı gerekiyorsa)
-4. Messaging için engel listeleri oluşturun: `block-sender(principal, bool)`.
+   - `reputation-system.set-admin(principal)` (if an explicit admin setting is required)
+4. For messaging, configure block lists: `block-sender(principal, bool)`.
 
-## Başlatma (initialize)
-- Önerilen sıralama: profile-registry -> messaging -> reputation-system -> follow-system.
-- Profil oluşturma kullanıcıya bırakılır.
+## Initialization
+- Recommended order: profile-registry -> messaging -> reputation-system -> follow-system.
+- Profile creation is left to users.
 
-## Notlar
-- Testnet için küçük adımlarla yayınlayın ve test edin.
-- Mainnet için adresleri ve fonksiyon çağrılarınızı önceden doğrulayın.
+## Notes
+- On testnet, publish and test incrementally.
+- On mainnet, pre-validate addresses and function calls.

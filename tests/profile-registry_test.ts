@@ -1,5 +1,5 @@
-// Not: Clarinet test runner ile calistirilmak uzere yazilmistir.
-// kayıt, tekrar kayıt hatası, kısmi update.
+// Note: Written to be run with the Clarinet test runner.
+// Covers register, duplicate register error, partial update.
 
 import { Clarinet, Chain, Account, Tx, types } from "clarinet";
 

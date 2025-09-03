@@ -1,21 +1,21 @@
 ;; Decentralized Social Core - Reputation System
-;; Amaç: Basit itibar sistemi; pozitif/negatif puanlar, self-rate engeli ve hız sınırlaması.
+;; Purpose: Simple reputation system; positive/negative points, self-rate prevention, and rate limiting.
 
-(define-constant ERR-SELF-RATE (err u400))              ;; Kendini oylayamazsın
-(define-constant ERR-TOO-SOON (err u401))               ;; Çok sık oy verildi
-(define-constant ERR-NOT-AUTHORIZED (err u402))         ;; Yetki yok
+(define-constant ERR-SELF-RATE (err u400))              ;; Cannot rate yourself
+(define-constant ERR-TOO-SOON (err u401))               ;; Rated too frequently
+(define-constant ERR-NOT-AUTHORIZED (err u402))         ;; Not authorized
 
-(define-constant MIN-BLOCK-GAP u10)                     ;; Aynı çifte min blok aralığı
+(define-constant MIN-BLOCK-GAP u10)                     ;; Minimum block gap for same pair
 
 (define-data-var admin principal tx-sender)
 
-;; Kullanıcı itibar kayıtları
+;; User reputation records
 (define-map reputations
   { user: principal }
   { positive: uint, negative: uint }
 )
 
-;; Rater->Ratee son oy zamanı
+;; Last rating height per (rater -> ratee)
 (define-map last-rated
   { rater: principal, ratee: principal }
   { height: uint }

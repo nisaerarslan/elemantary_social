@@ -1,4 +1,4 @@
-// mesaj gonderme ve okuma, admin block ve admin delete
+// Send/read message, admin block and admin delete
 import { Clarinet, Chain, Account, Tx, types } from "clarinet";
 
 Clarinet.test({

@@ -1,4 +1,4 @@
-// follow/unfollow akışı, self-follow hatası.
+// Follow/unfollow flow, self-follow error.
 import { Clarinet, Chain, Account, Tx, types } from "clarinet";
 
 Clarinet.test({

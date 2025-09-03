@@ -1,30 +1,30 @@
 # Decentralized Social Core (Stacks / Clarity)
 
-Basit bir zincir üstü sosyal etkileşim çekirdeği: profil, takip, mesaj ve itibar.
+A simple on-chain social interaction core: profile, follow, messaging, and reputation.
 
-## Özellikler
-- Profil kayıt/güncelleme
-- Takip/Unfollow ve sayaçlar
-- Zaman damgalı mesajlaşma, spam sınırlamaları ve moderasyon
-- Basit itibar sistemi (pozitif/negatif), hız sınırlaması ve self engeli
+## Features
+- Profile registration/update
+- Follow/Unfollow and counters
+- Timestamped messaging, spam limits, and moderation
+- Simple reputation (positive/negative), rate limiting, and self-action prevention
 
-## Kurulum
-- Clarinet kurun ve testleri çalıştırın:
+## Setup
+- Install Clarinet and run tests:
 ```
 clarinet test
 ```
 
-## Yapı
-- `contracts/`: Clarity sözleşmeleri
-- `tests/`: Birim ve entegrasyon testleri
-- `scripts/`: Dağıtım ve başlatma örnekleri
-- `docs/`: Fonksiyon, güvenlik ve dağıtım dokümanları
+## Structure
+- `contracts/`: Clarity smart contracts
+- `tests/`: Unit and integration tests
+- `scripts/`: Deployment and initialization examples
+- `docs/`: Functionality, security, and deployment docs
 
-Detaylar için `docs/CONTRACT_GUIDE.md`, `docs/SECURITY.md` ve `docs/DEPLOYMENT.md` dosyalarına bakın.
+See `docs/CONTRACT_GUIDE.md`, `docs/SECURITY.md`, and `docs/DEPLOYMENT.md` for details.
 
 
-## Sözleşmeler Arası Etkileşim
-- Kullanıcı `profile-registry` ile profil oluşturur/günceller.
-- `follow-system` ile takip/çıkarma ve sayaçlar yönetilir.
-- `messaging` ile kullanıcılar birbirlerine mesaj yollar; spam önleme ve admin moderasyon desteklenir.
-- `reputation-system` ile kullanıcılar birbirlerinin itibarına pozitif/negatif oy verebilir; hız sınırlaması suistimali engeller.
+## Cross-Contract Interaction
+- Users create/update profiles via `profile-registry`.
+- Follow/unfollow and counters are managed by `follow-system`.
+- Users send messages via `messaging`; spam prevention and admin moderation are supported.
+- Users can give positive/negative reputation via `reputation-system`; rate limiting prevents abuse.

@@ -1,41 +1,41 @@
 ;; Decentralized Social Core - Messaging
-;; Amaç: Zaman damgalı on-chain mesajlaşma. Spam sınırlamaları ve admin moderasyonu.
+;; Purpose: Timestamped on-chain messaging with spam limits and admin moderation.
 
-(define-constant ERR-INVALID-LENGTH (err u300))         ;; Mesaj uzunluğu geçersiz
-(define-constant ERR-SELF-MESSAGE (err u301))           ;; Kendine mesaj gönderemezsin
-(define-constant ERR-BLOCKED-SENDER (err u302))         ;; Gönderici engelli
-(define-constant ERR-NOT-AUTHORIZED (err u303))         ;; Yetki yok
-(define-constant ERR-NOT-FOUND (err u304))              ;; Mesaj bulunamadı
+(define-constant ERR-INVALID-LENGTH (err u300))         ;; Invalid message length
+(define-constant ERR-SELF-MESSAGE (err u301))           ;; Cannot message yourself
+(define-constant ERR-BLOCKED-SENDER (err u302))         ;; Sender is blocked
+(define-constant ERR-NOT-AUTHORIZED (err u303))         ;; Not authorized
+(define-constant ERR-NOT-FOUND (err u304))              ;; Message not found
 
 (define-constant MAX-MESSAGE-LEN u256)
 
-(define-data-var admin principal tx-sender)             ;; Moderasyon için yönetici
-(define-data-var next-id uint u1)                       ;; Mesaj kimliği sayaç
+(define-data-var admin principal tx-sender)             ;; Administrator for moderation
+(define-data-var next-id uint u1)                       ;; Message ID counter
 
-;; Mesaj kayıtları
+;; Message records
 (define-map messages
   { id: uint }
   { from: principal, to: principal, body: (string-utf8 256), timestamp: uint, deleted: bool }
 )
 
-;; Admin tarafından engellenmiş göndericiler
+;; Senders blocked by admin
 (define-map blocked-senders
   { sender: principal }
   { blocked: bool }
 )
 
-;; Alıcı bazında en son mesaj id'si (listelemeye yardımcı)
+;; Last message ID per recipient (helps with listing)
 (define-map last-received
   { user: principal }
   { last-id: uint }
 )
 
-;; Yardımcı: uzunluk doğrulama
+;; Helper: length validation
 (define-read-only (valid-body? (s (string-utf8 256)))
   (and (> (len s) u0) (<= (len s) MAX-MESSAGE-LEN))
 )
 
-;; Admin işlemleri
+;; Admin operations
 (define-public (set-admin (new-admin principal))
   (if (is-eq tx-sender (var-get admin))
       (begin (var-set admin new-admin) (ok true))
@@ -63,7 +63,7 @@
       ERR-NOT-AUTHORIZED)
 )
 
-;; Mesaj gönder
+;; Send message
 (define-public (send (to principal) (body (string-utf8 256)))
   (begin
     (asserts! (not (is-eq tx-sender to)) ERR-SELF-MESSAGE)
@@ -85,7 +85,7 @@
   )
 )
 
-;; Okuyucular
+;; Read-only endpoints
 (define-read-only (get-message (id uint))
   (map-get? messages { id: id })
 )

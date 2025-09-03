@@ -1,23 +1,23 @@
 ;; Decentralized Social Core - Follow System
-;; Amaç: Kullanıcıların birbirini takip etmesi ve bırakması; sayaçları yönetmek.
+;; Purpose: Allow users to follow/unfollow each other and manage counters.
 
-(define-constant ERR-SELF-FOLLOW (err u200))           ;; Kendini takip edemezsin
-(define-constant ERR-ALREADY-FOLLOWING (err u201))      ;; Zaten takip ediliyor
-(define-constant ERR-NOT-FOLLOWING (err u202))          ;; Takip ilişkisi yok
+(define-constant ERR-SELF-FOLLOW (err u200))           ;; Cannot follow yourself
+(define-constant ERR-ALREADY-FOLLOWING (err u201))      ;; Already following
+(define-constant ERR-NOT-FOLLOWING (err u202))          ;; No follow relationship
 
-;; Takip ilişkileri: (follower -> followee)
+;; Follow relationships: (follower -> followee)
 (define-map following
   { follower: principal, followee: principal }
   { since: uint }
 )
 
-;; Kullanıcı istatistikleri (takipçi/takip edilen sayıları)
+;; User statistics (follower/following counts)
 (define-map user-stats
   { user: principal }
   { followers: uint, following: uint }
 )
 
-;; Yardımcı: stats oku (yoksa sıfırla)
+;; Helper: read stats (default to zeros if missing)
 (define-read-only (get-or-zero (user principal))
   (default-to { followers: u0, following: u0 }
     (map-get? user-stats { user: user }))
@@ -51,7 +51,7 @@
   )
 )
 
-;; Takip et
+;; Follow
 (define-public (follow (target principal))
   (begin
     (asserts! (not (is-eq tx-sender target)) ERR-SELF-FOLLOW)
@@ -68,7 +68,7 @@
   )
 )
 
-;; Takibi bırak
+;; Unfollow
 (define-public (unfollow (target principal))
   (match (map-get? following { follower: tx-sender, followee: target })
     none ERR-NOT-FOLLOWING
@@ -82,7 +82,7 @@
   )
 )
 
-;; Okuyucular
+;; Read-only endpoints
 (define-read-only (is-following (follower principal) (followee principal))
   (is-some (map-get? following { follower: follower, followee: followee }))
 )

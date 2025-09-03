@@ -1,21 +1,21 @@
-# Güvenlik Notları (TR)
+# Security Notes (EN)
 
-Bu doküman, Decentralized Social Core sözleşmelerindeki güvenlik önlemlerini özetler.
+This document summarizes the security measures in the Decentralized Social Core contracts.
 
-## Genel İlkeler
-- Anlamlı hata kodları: Erişim ve doğrulama hataları için sabitler.
-- Girdi doğrulama: Uzunluk ve mantıksal kontroller (self follow/message/rate yasakları).
-- Minimal yetki: Admin fonksiyonları sadece admin tarafından çağrılabilir.
+## General Principles
+- Meaningful error codes: Use constants for access and validation errors.
+- Input validation: Length and logical checks (self follow/message/rate are disallowed).
+-. Principle of least privilege: Admin-only functions are callable solely by the admin.
 
-## Spam Önleme
-- Messaging: `MAX-MESSAGE-LEN` ile sınırlı gövde, boş mesaj engeli.
-- Messaging: `blocked-senders` üzerinden admin bazlı engelleme.
-- Reputation: `MIN-BLOCK-GAP` ile hız sınırlaması.
+## Spam Prevention
+- Messaging: Limit body length via `MAX-MESSAGE-LEN`, block empty messages.
+- Messaging: Admin-based blocking via `blocked-senders`.
+- Reputation: Rate limiting via `MIN-BLOCK-GAP`.
 
-## Kötüye Kullanım Kontrolü
-- Admin moderasyonu: `messaging.admin-delete`, `messaging.block-sender`, admin transferleri.
-- Self işlemleri kısıtlama: Kendi kendini takip etme, mesaj atma ve itibar verme yasak.
+## Abuse Mitigation
+- Admin moderation: `messaging.admin-delete`, `messaging.block-sender`, and admin transfers.
+- Restrict self-actions: Disallow self-follow, self-messaging, and self-rating.
 
-## Ek Dikkat Edilecekler
-- Adres bazlı kimlik: Profil zorunlu değil; istemci tarafında profil oluşturma teşvik edilmeli.
-- Mainnet dağıtımlarında versiyon sabitleme ve değişiklik kilitleri göz önünde bulundurulmalı.
+## Additional Considerations
+- Address-based identity: Profiles are not mandatory; encourage client-side profile creation.
+- For mainnet deployments, consider version pinning and upgrade/immutability locks.
