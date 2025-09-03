@@ -1,0 +1,21 @@
+[project]
+name = "decentralized-social-core"
+clarity_version = 2
+
+[contracts.profile-registry]
+path = "contracts/profile-registry.clar"
+clarity_version = 2
+
+[contracts.follow-system]
+path = "contracts/follow-system.clar"
+clarity_version = 2
+
+[contracts.messaging]
+path = "contracts/messaging.clar"
+clarity_version = 2
+
+[contracts.reputation-system]
+path = "contracts/reputation-system.clar"
+clarity_version = 2
+
+
